@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+
+.idea/
+.vercel/
+
+.env
+.env.*
+node_modules/

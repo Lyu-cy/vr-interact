@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VR Video Scene</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="vendor/aframe.min.js"></script>
+    <script defer src="app.js?v=6"></script>
+  </head>
+  <body>
+    <video
+      id="chroma-video"
+      class="video-source"
+      crossorigin="anonymous"
+      playsinline
+      webkit-playsinline
+      preload="auto"
+    ></video>
+
+    <button id="side-play-button" class="side-play-button" type="button" aria-label="Play video">
+      <span class="side-play-button__arrow"></span>
+    </button>
+
+    <a-scene
+      background="color: #020812"
+      renderer="antialias: true; colorManagement: true; physicallyCorrectLights: true"
+      vr-mode-ui="enabled: true"
+      cursor="rayOrigin: mouse"
+      raycaster="objects: .clickable"
+    >
+      <a-assets timeout="12000">
+        <img id="vr-sky" src="vr.png" crossorigin="anonymous">
+      </a-assets>
+
+      <a-sky
+        id="sky"
+        src="#vr-sky"
+        radius="80"
+        rotation="0 -90 0"
+        sky-spinner="enabled: false; speed: 4"
+      ></a-sky>
+
+      <a-entity id="stage" rotation="0 0 0">
+        <a-plane
+          id="video-plane"
+          position="0 1.82 -2.5"
+          width="5.5"
+          height="5.5"
+          scale="0.001 0.001 0.001"
+          chroma-video="video: #chroma-video; keyColor: #00ff00; similarity: 0.28; smoothness: 0.08; spill: 0.58; edgeSmoothing: 1.2; alphaCutoff: 0.015"
+        ></a-plane>
+
+      </a-entity>
+
+      <a-entity id="rig" position="0 0 0">
+        <a-camera
+          id="camera"
+          fov="80"
+          position="0 1.6 0"
+          look-controls="pointerLockEnabled: false"
+          wasd-controls="enabled: false"
+        ></a-camera>
+      </a-entity>
+    </a-scene>
+  </body>
+</html>
