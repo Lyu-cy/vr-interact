@@ -5,7 +5,7 @@
   ];
   const SKY_FRONT_Y = -90;
   const STAGE_FRONT_Y = 0;
-  const VIDEO_SIZE = 2.25;
+  const VIDEO_SIZE = 3.75;
 
   AFRAME.registerComponent("sky-spinner", {
     schema: {
